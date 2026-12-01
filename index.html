@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ashen Convoy: an isometric fleet battle. Hold the line while the convoy's jump drives spool."
+    />
+    <title>Ashen Convoy</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="box"></div>
+
+    <header id="hud" hidden>
+      <div class="stat spool">
+        <span class="label">Jump drives</span>
+        <div class="bar"><i id="spool-bar"></i></div>
+        <b id="spool-text"></b>
+      </div>
+      <div class="stat"><span class="label">Convoy</span><b id="civ-text"></b></div>
+      <div class="stat">
+        <span class="label">Fuel</span>
+        <div class="bar fuel"><i id="fuel-bar"></i></div>
+      </div>
+      <div class="stat">
+        <span class="label">Munitions</span>
+        <div class="bar munitions"><i id="mun-bar"></i></div>
+      </div>
+      <div class="stat"><span class="label">Reserve</span><b id="reserve-text"></b></div>
+      <div class="stat"><span class="label">Wave</span><b id="wave-text"></b></div>
+      <button id="pause-btn" class="small" title="Pause (Space)">Pause</button>
+      <button id="help-btn" class="small" title="Controls (?)">?</button>
+    </header>
+
+    <aside id="selection" hidden>
+      <div id="sel-list"></div>
+      <div class="actions">
+        <button id="launch-btn" title="Launch fighters (L)">Launch</button>
+        <button id="recall-btn" title="Recall fighters (R)">Recall</button>
+        <button id="stop-btn" title="Stop (S)">Stop</button>
+      </div>
+    </aside>
+
+    <ol id="log" aria-live="polite"></ol>
+
+    <section id="title" class="panel">
+      <h1>Ashen Convoy</h1>
+      <p class="tag">
+        In lunar orbit, five civilian ships wait on their jump drives. The Hollow are coming.
+      </p>
+      <p>
+        Keep the carrier <b>Ardent</b> alive and at least three civilian ships intact for five
+        minutes, until the convoy can jump.
+      </p>
+      <button id="start-btn" class="big">Take command</button>
+      <details>
+        <summary>Controls</summary>
+        <ul class="controls">
+          <li><b>Left click</b> or <b>drag</b>: select ships. <b>Shift</b> adds.</li>
+          <li><b>Right click</b>: move, or attack an enemy.</li>
+          <li><b>L</b> launch fighters · <b>R</b> recall · <b>S</b> stop</li>
+          <li>
+            <b>F</b> select airborne fighters · <b>E</b> select escorts · <b>C</b> select carrier
+          </li>
+          <li>
+            <b>WASD</b>/arrows/screen edge or <b>middle drag</b>: pan · <b>wheel</b>: zoom ·
+            <b>Space</b>: pause
+          </li>
+          <li>
+            Fighters burn fuel and ammunition and land to refill from the carrier's limited stores.
+          </li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="end" class="panel" hidden>
+      <h1 id="end-title"></h1>
+      <p id="end-reason"></p>
+      <p id="end-stats"></p>
+      <button id="again-btn" class="big">Fight again</button>
+    </section>
+
+    <footer id="credits">
+      Star map and Moon: NASA (public domain). Hull textures: Poly Haven (CC0).
+      <a href="https://github.com/milesburton/ashen-convoy">Source</a>
+    </footer>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

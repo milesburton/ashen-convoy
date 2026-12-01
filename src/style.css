@@ -1,0 +1,242 @@
+:root {
+  --ink: #e6e9ee;
+  --muted: #9aa3b2;
+  --panel: rgb(12 15 22 / 0.82);
+  --edge: rgb(150 170 200 / 0.25);
+  --amber: #ffb547;
+  --ok: #6dff9a;
+  --bad: #ff5a4a;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #020306;
+}
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+#box {
+  position: fixed;
+  border: 1px solid var(--ok);
+  background: rgb(109 255 154 / 0.08);
+  pointer-events: none;
+  display: none;
+}
+button {
+  font: inherit;
+  color: var(--ink);
+  background: #1d2533;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--amber);
+}
+button.big {
+  font-size: 1.15rem;
+  padding: 0.7rem 1.6rem;
+  background: #3a2a12;
+  border-color: var(--amber);
+}
+button.small {
+  padding: 0.25rem 0.6rem;
+}
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+  padding: 0.5rem 0.9rem;
+  background: linear-gradient(var(--panel), transparent);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+#hud button {
+  pointer-events: auto;
+}
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.label {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+}
+.bar {
+  width: 110px;
+  height: 8px;
+  background: rgb(255 255 255 / 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--amber);
+}
+.spool .bar {
+  width: 180px;
+}
+.spool .bar i {
+  background: linear-gradient(90deg, #6aa8ff, #bfe0ff);
+}
+.bar.fuel i {
+  background: #ffd25a;
+}
+.bar.munitions i {
+  background: #ff8a4a;
+}
+#selection {
+  position: fixed;
+  left: 0.8rem;
+  bottom: 0.8rem;
+  width: min(340px, calc(100vw - 1.6rem));
+  max-height: 40vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+#sel-list {
+  overflow: auto;
+  display: grid;
+  gap: 0.35rem;
+}
+.unit {
+  display: grid;
+  grid-template-columns: 1fr 70px;
+  gap: 0.1rem 0.5rem;
+  align-items: center;
+}
+.unit .name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.unit .meters {
+  display: grid;
+  gap: 2px;
+}
+.meter {
+  height: 4px;
+  background: rgb(255 255 255 / 0.1);
+}
+.meter i {
+  display: block;
+  height: 100%;
+}
+.meter.hull i {
+  background: var(--ok);
+}
+.meter.ammo i {
+  background: #ff8a4a;
+}
+.meter.fuel i {
+  background: #ffd25a;
+}
+.actions {
+  display: flex;
+  gap: 0.4rem;
+}
+#log {
+  position: fixed;
+  right: 0.8rem;
+  bottom: 2.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: min(360px, 60vw);
+  font-size: 0.85rem;
+  text-align: right;
+  pointer-events: none;
+}
+#log li {
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--panel);
+  border-radius: 4px;
+  transition: opacity 1s;
+}
+.panel {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 1.5rem 1.8rem;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+.panel h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.4rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+.tag {
+  color: var(--amber);
+}
+.controls {
+  text-align: left;
+  color: var(--muted);
+  line-height: 1.5;
+}
+details {
+  margin-top: 1rem;
+}
+#credits {
+  position: fixed;
+  right: 0.8rem;
+  bottom: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+#credits a {
+  color: var(--muted);
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 700px) {
+  .bar {
+    width: 60px;
+  }
+  .spool .bar {
+    width: 90px;
+  }
+  .panel h1 {
+    font-size: 1.6rem;
+  }
+}
