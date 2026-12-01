@@ -44,14 +44,15 @@ test('the title demo draws and the battle can be commanded', async ({ page }) =>
   await page.keyboard.press('c');
   await expect(page.locator('#selection')).toContainText('Ardent');
   await page.click('#launch-btn');
-  await page.waitForTimeout(3000);
-  const airborne = await page.evaluate(
-    () =>
-      (window as unknown as { ashen: Hook }).ashen
-        .battle()
-        .units.filter((u) => u.kind === 'fighter' && u.order.type !== 'docked').length,
-  );
-  expect(airborne).toBeGreaterThan(2);
+  // Poll rather than sleep: software WebGL on CI runs the game slower than real time.
+  const airborne = () =>
+    page.evaluate(
+      () =>
+        (window as unknown as { ashen: Hook }).ashen
+          .battle()
+          .units.filter((u) => u.kind === 'fighter' && u.order.type !== 'docked').length,
+    );
+  await expect.poll(airborne, { timeout: 30_000 }).toBeGreaterThan(2);
 
   // Select the escorts and order them somewhere with a right click.
   await page.keyboard.press('e');
@@ -60,16 +61,16 @@ test('the title demo draws and the battle can be commanded', async ({ page }) =>
   );
   expect(before).toBe(3);
   await page.mouse.click(900, 300, { button: 'right' });
-  await page.waitForTimeout(300);
-  const moving = await page.evaluate(
-    () =>
-      (window as unknown as { ashen: Hook }).ashen
-        .battle()
-        .units.filter(
-          (u) => (u.kind === 'frigate' || u.kind === 'destroyer') && u.order.type === 'move',
-        ).length,
-  );
-  expect(moving).toBe(3);
+  const moving = () =>
+    page.evaluate(
+      () =>
+        (window as unknown as { ashen: Hook }).ashen
+          .battle()
+          .units.filter(
+            (u) => (u.kind === 'frigate' || u.kind === 'destroyer') && u.order.type === 'move',
+          ).length,
+    );
+  await expect.poll(moving, { timeout: 10_000 }).toBe(3);
   expect(errors).toEqual([]);
 });
 
